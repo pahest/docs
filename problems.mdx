@@ -1,113 +1,90 @@
 ---
 title: Problems and limits
-description: The messages that Pahest prints, what to do, and what Pahest does not do.
+description: The messages that Pahest shows, what to do, and what Pahest does not do.
 ---
 
-The messages on this page are the real text that Pahest prints. Only the user name is changed, to `you`.
+The messages on this page are the real text that Pahest shows.
 
 ## The command is not found
 
-The Terminal prints `zsh: command not found: pahest` when Pahest is not installed. [Install](/install) Pahest, open a new Terminal window, and run `pahest` again.
+The Terminal shows `zsh: command not found: pahest` when Pahest is not installed. [Install](/install) Pahest, open a new Terminal window, and type the command again.
 
-## Another run is in progress
-
-```text
-Another pahest run is still working (lock file /Users/you/pahest-backups/.pahest.lock). Try again later.
-```
-
-Pahest permits one run at a time.
-
-1. Find the Terminal window of the other run.
-2. Wait until that run stops.
-3. Run `pahest` again.
-
-## There is no terminal
+## Pahest is not in a terminal
 
 ```text
-pahest asks questions before it starts, but there is no terminal to ask them in. Run it in a terminal, or use --profile to run with saved answers.
+Pahest shows your sessions until you press Enter, so it needs a terminal. To keep the pages, make a backup: pahest backup
 ```
 
-A script started `pahest`, and Pahest cannot ask its question. [Save a profile](/commands#run-without-questions), then use `pahest --profile` in the script.
+You started `pahest` from a program or a script, not from a terminal. Open the Terminal app and type `pahest` there. If you want pages that stay, make a backup with `pahest backup`. A script can also do this command.
 
-## The profile is not found
+## No sessions are found
 
 ```text
-  ✗ profile "nightly" not found (/Users/you/pahest-backups/profiles/nightly.json). Run pahest once without --profile and answer "y" when it offers to save your answers.
+No sessions found. Pahest looks for Claude Code in ~/.claude, Codex in ~/.codex, and Cowork in the folder of the Claude desktop app.
 ```
 
-No profile has this name. [Save a profile](/commands#run-without-questions) with this name.
+Pahest found no sessions in the folders of the apps. If you moved the folder of Claude Code, Pahest uses the `CLAUDE_CONFIG_DIR` variable, as Claude Code does. For Codex, Pahest uses the `CODEX_HOME` variable.
 
-## The backup folder cannot be used
-
-Pahest prints the cause after the words `The backup folder cannot be used:`.
-
-| Cause in the message | What to do |
-| --- | --- |
-| `does not exist; make that folder first` | Make the parent folder, then type the path again. |
-| `the disk “Backup” is not connected` | Connect the disk, then run `pahest` again. |
-| `cannot write to` | Choose a folder that you can write to. If macOS asks, permit access to the disk or folder. |
-| `it is inside` | Choose a folder that is not in the data of an app. |
-
-This is the message when the folder `Papers` does not exist:
+## The folder cannot hold backups
 
 ```text
-  ✗ The backup folder cannot be used: /Users/you/Papers does not exist; make that folder first, or choose another one
+Pahest cannot save backups in ~/.claude/backups: an app keeps its own files in ~/.claude. Choose a folder only for backups, for example ~/pahest-backups.
 ```
 
-[Use another folder or disk](/backups-folder) has the rules for the folder.
+A folder for backups must not be in the folder of an app. It also must not hold the folder of an app. For example, your home folder holds the folders of the apps, so it cannot hold backups. Type a different folder after `pahest backup`.
 
-## The disk is full
-
-The `Free space` line of the start screen has a `✗` when the disk has too little free space. If the disk becomes full during a run, Pahest stops with this message:
+## Some sessions cannot be read
 
 ```text
-The backup disk is full (/Users/you/pahest-backups). The backup stopped; free some space and run it again.
+  1 session could not be read in full: the compressed file is damaged.
 ```
 
-1. Delete files, or an old backup folder. Keep the newest backup.
-2. Run `pahest` again.
+Pahest shows the session in the list, and its page tells the cause. The backup keeps the file of the session without a change.
 
-## The backup completed with problems
+If the cause is `this session is compressed. To read it, install zstd (brew install zstd), or use Python 3.14 or later`, install `zstd` with Homebrew, then type the command again. This occurs only when you use Pahest without Homebrew.
 
-The last part of the run says `Backup completed with problems`, and the exit code is `1`.
-
-1. Hold Cmd and click the `Report` address at the end of the run.
-2. Read the part **Problems** of the report. It names each file or part.
-3. Correct the cause, for example a folder that you cannot read.
-4. Run `pahest` again.
-
-## Claude Code deletes old sessions
-
-The start screen can show this line:
+## Some files cannot be copied
 
 ```text
-  ! Claude Code deletes sessions older than 30 days by default. Backups keep them, but to stop the deletion add  "cleanupPeriodDays": 3650  to /Users/you/.claude/settings.json
+  Could not copy ~/.claude/settings.json: Permission denied
 ```
 
-Your backups keep these sessions if you make a backup before Claude Code deletes them. Pahest does not change the settings file. You can add the setting yourself.
+Pahest makes the backup, but without these files. Pahest stops with the exit code `1`. Make sure that you can read the file, then make a new backup.
 
-## The pages look old after an update
+## The folder for restore is not empty
 
-An update of Pahest does not change the pages of your backups. [Rebuild the pages](/commands#rebuild-the-pages), then load the page again in the browser.
+```text
+~/restored is not empty. Give a new or empty folder, so that nothing in it is replaced.
+```
+
+`pahest restore` writes only into a new folder or an empty folder. Type a different folder name.
+
+## The backup is not found
+
+```text
+2026-01-01 is not a Pahest backup. Type  pahest restore  to see your backups.
+```
+
+Type `pahest restore` to see the names of your backups. For a backup on a different disk, type the full path of the backup folder, for example `/Volumes/MyDisk/pahest-backups/2026-12-18-10-00-00`.
 
 ## A session is not in the list
 
 Look at these causes in this sequence:
 
-1. A filter or a search hides the session. Click **Reset**.
-2. The session is a chat on claude.ai or chatgpt.com. These chats are not on your Mac.
-3. The app deleted the session before your first backup.
+1. The search box hides the session. Delete the text in the search box.
+2. The session is a chat on claude.ai or chatgpt.com. These chats are not on your computer.
+3. The app deleted the session before your first backup. Claude Code deletes sessions after 30 days. To keep them for a longer time, add `"cleanupPeriodDays": 3650` to `~/.claude/settings.json`. Pahest does not change this file.
+
+## Backups of Pahest 0.1
+
+Pahest 0.2 does not use the backups of Pahest 0.1. You can still open the file `index.html` of an old backup. When you have a new backup, you can delete the old backups.
 
 ## Limits
 
-- Pahest runs on macOS only.
-- Pahest does not back up your projects. Keep another backup for your project folders.
-- Pahest saves only the files on your Mac. It does not save your chats on claude.ai and chatgpt.com, or sessions that run only on a server. Use **Export data** in the settings of Claude and of ChatGPT for these chats.
-- A part of the reasoning of the AI is encrypted by Anthropic or OpenAI. Pahest keeps it, but you cannot read it.
-- Pahest keeps the Cowork disk image of the Claude desktop app, but you cannot read its content without the app.
-- Pahest has no scheduler. It makes a backup only when you or your script run it.
-- Pahest has no command that puts a session back into an app.
+- Pahest saves only the files on your computer. For your chats on claude.ai and chatgpt.com, use **Export data** in the settings of Claude and of ChatGPT.
+- The apps keep a part of the thinking of the AI encrypted. The backup keeps it, but the pages cannot show it.
+- Pahest has no schedule. It makes a backup only when you type `pahest backup`.
 
 ## Get more help
 
-Open an issue on GitHub: [github.com/pahest/pahest/issues](https://github.com/pahest/pahest/issues). Add the last lines of the output. Read them first, because they can show the names of your folders.
+Open an issue on GitHub: [github.com/pahest/pahest/issues](https://github.com/pahest/pahest/issues). Add the messages that Pahest showed. Read them first, because they can show the names of your folders.

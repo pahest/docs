@@ -1,0 +1,105 @@
+---
+title: Back up and restore
+description: Save your sessions in a backup, and copy a backup back into a folder.
+---
+
+An app can delete old sessions. For example, Claude Code deletes sessions after 30 days. A backup keeps them. Make a backup at least one time each month.
+
+## Make a backup
+
+In the Terminal, type `pahest backup` and press Enter:
+
+```text
+Saving a backup in ~/pahest-backups/2026-12-18-04-11-01
+  Claude Code       7 sessions
+  Codex             3 sessions
+Done in 0 s. It uses 81.9 KB of new disk space.
+
+Open your sessions: file:///Users/you/pahest-backups/2026-12-18-04-11-01/index.html
+```
+
+To see your sessions, hold Cmd and click the address on the last line. You can also read a backup without Pahest: open the file `index.html` in the folder of the backup.
+
+Each time that you type `pahest backup`, Pahest makes a new backup in a new folder. A new backup also keeps the sessions that an app deleted after the last backup.
+
+## What a backup holds
+
+Each backup is a folder in `~/pahest-backups`. The name of the folder is the date and the time, for example `2026-12-18-10-00-00`.
+
+| In the folder | What it is |
+| --- | --- |
+| `index.html` | The start page. Open this file. |
+| `claude-code.html`, `codex.html` | The list of sessions of each app. |
+| `pages/` | One page for each session, and the pictures. |
+| `files/` | The files of the apps, without a change. |
+| `README.txt` | A short description of the backup. |
+
+Pahest copies these files of the apps:
+
+| App | The files that Pahest copies |
+| --- | --- |
+| Claude Code | The sessions and the subagents, the history of what you typed, plans, to-do lists, file checkpoints, pasted text, and your settings, `CLAUDE.md`, skills, agents, commands and hooks. |
+| Codex | The sessions and the archived sessions, the history of what you typed, attachments, generated pictures, memories, and your settings, `AGENTS.md`, rules, skills and prompts. |
+| Claude desktop app | The Cowork sessions and the settings file of the app. |
+
+Pahest does not copy your logins, caches or logs.
+
+## Disk space
+
+On a Mac, a backup uses little new disk space. The files that did not change share disk space with the files of the apps and with the last backup.
+
+Each backup holds all the files. To delete an old backup, move its folder to the Trash.
+
+## Save backups on a different disk
+
+Type a folder after `backup`. For example, for an external disk with the name `MyDisk`:
+
+```sh
+pahest backup /Volumes/MyDisk/pahest-backups
+```
+
+On a different disk, a backup uses the same disk space as the files of the apps. To see the backups on that disk, type:
+
+```sh
+pahest restore /Volumes/MyDisk/pahest-backups
+```
+
+## Keep your backups private
+
+A backup holds all the text that you typed and pasted. Settings files can hold API keys. Do not put a backup in a shared folder, and do not send it to other persons.
+
+## Copy a backup back
+
+<Steps>
+  <Step title="See your backups">
+    Type `pahest restore` and press Enter:
+
+    ```text
+    Backups in ~/pahest-backups:
+      2026-12-18-04-11-01
+
+    To copy the files of one into a new folder:  pahest restore 2026-12-18-04-11-01 ~/restored
+    ```
+  </Step>
+  <Step title="Copy a backup into a new folder">
+    Type the name of the backup and the name of a new folder:
+
+    ```sh
+    pahest restore 2026-12-18-04-11-01 ~/restored
+    ```
+
+    Pahest copies the files and shows where they are:
+
+    ```text
+    Copied 12 files (16.6 KB) into ~/restored in 0 s: .claude (Claude Code), .codex (Codex).
+    To see these folders in Finder, press Cmd+Shift+. (their names start with a dot).
+    To use a session again, copy its file to the same place in your home folder. The end of each
+    session page shows that place.
+    ```
+  </Step>
+  <Step title="Use a session again">
+    To use a session in an app again, copy its file from the new folder. Put the copy in the same place in your home folder. The end of each session page shows that place, for example `~/.claude/projects/-Users-you-projects-recipes/a1b2c3d4-0001.jsonl`.
+  </Step>
+</Steps>
+
+Pahest does not write in the folders of the apps. You copy the files yourself, so you decide what changes.
