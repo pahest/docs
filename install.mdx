@@ -3,13 +3,13 @@ title: Install
 description: Install Pahest with Homebrew, update it, and remove it.
 ---
 
-Pahest is for macOS. You install it with [Homebrew](https://brew.sh). If the Terminal shows `zsh: command not found: brew`, install Homebrew from [brew.sh](https://brew.sh) first.
+Pahest is for macOS. You install it with [Homebrew](https://brew.sh).
 
 ## Install Pahest
 
 <Steps>
   <Step title="Open the Terminal app">
-    Press Cmd+Space, type `Terminal`, and press Enter.
+    Press Cmd+Space. Type `Terminal`, then press Enter.
   </Step>
   <Step title="Install Pahest">
     Type this command and press Enter:
@@ -17,6 +17,8 @@ Pahest is for macOS. You install it with [Homebrew](https://brew.sh). If the Ter
     ```sh
     brew install pahest/pahest/pahest
     ```
+
+    If the Terminal shows `zsh: command not found: brew`, Homebrew is not installed. Install Homebrew from [brew.sh](https://brew.sh). Then type the command again.
   </Step>
   <Step title="Make sure that Pahest is installed">
     Type this command and press Enter:
@@ -55,11 +57,13 @@ This command does not delete your backups. They stay in `~/pahest-backups` until
 
 ## Use Pahest without Homebrew
 
-Pahest also works on Linux, and on a Mac without Homebrew. You must have `git` and Python 3.9 or later. If your Python is older than 3.14, you must also have the `zstd` program. Pahest uses it to read older Codex sessions.
+You can also use Pahest on Linux, or on a Mac without Homebrew. You must have `git` and Python 3.9 or later. If your Python is older than 3.14, you must also have the `zstd` program. Pahest uses it to read older Codex sessions.
+
+Type these commands:
 
 ```sh
 git clone https://github.com/pahest/pahest.git
 pahest/pahest
 ```
 
-In the same folder, type `pahest/pahest` in place of `pahest`, for example `pahest/pahest backup`.
+In the folder where you typed `git clone`, type `pahest/pahest` in place of `pahest`. For example, type `pahest/pahest backup`.

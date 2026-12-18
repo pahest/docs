@@ -1,9 +1,9 @@
 ---
-title: Back up and restore
-description: Save your sessions in a backup, and get files back from a backup.
+title: Make and restore backups
+description: Save your sessions in a backup, and restore files from a backup.
 ---
 
-An app can delete old sessions. For example, Claude Code deletes sessions after 30 days. A backup keeps them. Pahest makes a backup only when you type `pahest backup`, so make a backup at least one time each week.
+An app can delete old sessions. For example, Claude Code deletes sessions after 30 days. A backup keeps them. Pahest makes a backup only when you type `pahest backup`. Make a backup at least one time each week.
 
 ## Make a backup
 
@@ -23,12 +23,12 @@ Each backup is a folder in `~/pahest-backups`. The name of the folder is the dat
 To see your sessions, open the file `index.html` in the folder of the backup:
 
 1. In Finder, press Cmd+Shift+H to open your home folder.
-2. Open the folder `pahest-backups`, then the folder of the backup.
+2. Open the folder `pahest-backups`. Then open the folder of the backup.
 3. Double-click `index.html`.
 
 You can read a backup without Pahest. Do not change the files in a backup.
 
-Each time that you type `pahest backup`, Pahest makes a new backup in a new folder. If an app deleted sessions after the last backup, the new backup keeps them from the last backup. Pahest then shows a line like this:
+Each time that you type `pahest backup`, Pahest makes a new backup in a new folder. If an app deleted sessions after the previous backup, the new backup keeps them from the previous backup. Pahest then shows a line like this:
 
 ```text
   Kept 1 file that the apps deleted, from the previous backup.
@@ -62,11 +62,11 @@ pahest restore /Volumes/MyDisk/pahest-backups
 
 ## Keep your backups private
 
-A backup holds all the text that you typed and pasted. Settings files can hold API keys. Do not put a backup in a shared folder, and do not send it to other persons.
+Do not put a backup in a shared folder. Do not send a backup to other persons. A backup holds all the text that you typed and pasted, and settings files can hold API keys.
 
-## Get files from a backup
+## Restore files from a backup
 
-To read an old session, you do not have to restore it. Open `index.html` of the backup. To continue an old session in Claude Code or Codex, get its file from the backup:
+To read an old session, it is not necessary to restore it. Open `index.html` of the backup. To continue an old session in Claude Code or Codex, restore its file from the backup:
 
 <Steps>
   <Step title="See your backups">
@@ -99,10 +99,10 @@ To read an old session, you do not have to restore it. Open `index.html` of the 
     Open the page of the session in the backup. The end of the page shows the place of its file, for example `~/.claude/projects/-Users-you-projects-recipes/a1b2c3d4-0001.jsonl`.
   </Step>
   <Step title="Copy the file">
-    In Finder, press Cmd+Shift+G, type `~/restored/.claude/projects`, and press Enter. Open the folder of the session and copy its file.
+    In Finder, press Cmd+Shift+G. Type `~/restored/.claude/projects`, then press Enter. Open the folder of the session. Copy its file.
   </Step>
   <Step title="Put the file in its place">
-    Press Cmd+Shift+G, type `~/.claude/projects`, and press Enter. Open the same folder and paste the file.
+    Press Cmd+Shift+G. Type `~/.claude/projects`, then press Enter. Open the folder with the same name. Paste the file.
   </Step>
 </Steps>
 

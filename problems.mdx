@@ -3,9 +3,9 @@ title: Problems
 description: The messages that Pahest shows, and what to do.
 ---
 
-## The command is not found
+## The Terminal does not find the command
 
-The Terminal shows `zsh: command not found: pahest` when Pahest is not installed. [Install](/install) Pahest, open a new Terminal window, and type the command again.
+The Terminal shows `zsh: command not found: pahest` when Pahest is not installed. [Install](/install) Pahest. Open a new Terminal window. Then type the command again.
 
 ## Pahest is not in a terminal
 
@@ -61,7 +61,7 @@ Pahest shows the session in the list, with the part that it read. The page of th
 
 Pahest makes the backup, but without these files. The other files are in the backup.
 
-## The folder for restore is not empty
+## The folder for `pahest restore` is not empty
 
 ```text
 ~/restored is not empty. Give a new or empty folder, so that nothing in it is replaced.
@@ -89,16 +89,18 @@ Type `pahest restore` to see the names of your backups. For a backup on a differ
 
 Look at these causes in this sequence:
 
-1. The search box hides the session. Delete the text in the search box.
-2. The session is a chat on claude.ai or chatgpt.com. These chats are not on your computer.
-3. The app deleted the session before your first backup. Claude Code deletes sessions after 30 days. Make a backup at least one time each week.
-4. The session has only a command, for example `/clear`. Pahest does not show these sessions in the list.
-5. The session is a subagent. Open it from the page of the session that started it.
+| Cause | What to do |
+| --- | --- |
+| The search box hides the session. | Delete the text in the search box. |
+| The session is a chat on claude.ai or chatgpt.com. These chats are not on your computer. | Pahest cannot show these chats. |
+| The app deleted the session before your first backup. Claude Code deletes sessions after 30 days. | Make a backup at least one time each week. |
+| The session has only a command, for example `/clear`. Pahest does not show these sessions in the list. | Nothing. These sessions have no conversation. |
+| The session is a subagent. | Open it from the page of the session that started it. |
 
 ## Backups of Pahest 0.1
 
 Pahest 0.2 does not use the backups of Pahest 0.1. A new backup does not take sessions from them. Keep your old backups, because they can hold sessions that the apps deleted. You can still open the file `index.html` of an old backup.
 
-## Get more help
+## Open an issue on GitHub
 
-Open an issue on GitHub: [github.com/pahest/pahest/issues](https://github.com/pahest/pahest/issues). Add the messages that Pahest showed. Read them first, because they can show the names of your folders.
+If this page does not solve the problem, open an issue at [github.com/pahest/pahest/issues](https://github.com/pahest/pahest/issues). Read the messages that Pahest showed. They can show the names of your folders. Then add the messages to the issue.
