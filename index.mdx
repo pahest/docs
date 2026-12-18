@@ -1,33 +1,34 @@
 ---
 title: Pahest
-description: Local tool for creating browsable local backups of your Claude, ChatGPT Codex sessions.
+description: See your sessions with Claude Code, Codex and the Claude desktop app in your browser, and make backups of them.
 ---
 
-Pahest scans past sessions from Claude and ChatGPT/Codex and creates a local backup from them. Additionally, creates browsable reports for all sessions. Mac only for now.
-
-*"Pahest"* is the Armenian word "պահեստ" (“pa-HEST”) which means “*reserve*”.
+Pahest shows your sessions with Claude Code, Codex and the Claude desktop app in your browser. A session is one conversation with the AI. Pahest can also make a backup of your sessions, and restore files from a backup.
 
 <Frame>
-  <img src="/images/pahest-view-all-sessions.png" alt="The list of all sessions in a backup, with filters, a search box and a list of dates" />
+  <img src="/images/pahest-session.png" alt="One session in the browser: your messages, the text of the AI, and the tools that the AI used" />
 </Frame>
 
-## Supports backups from
+## The commands
 
-| App | What is saved |
+| Command | What it does |
 | --- | --- |
-| **Claude Code** (terminal and desktop app) | The sessions, the pasted pictures, settings. |
-| **ChatGPT Codex** (terminal, IDE extension, ChatGPT desktop) | The sessions, the pictures, settings. |
-| **Claude** (desktop app) | The Cowork files, the settings of the app. |
+| `pahest` | Shows your sessions in your browser. Pahest saves nothing. |
+| `pahest backup` | Saves a backup in `~/pahest-backups`. |
+| `pahest restore` | Shows a list of your backups. |
+| `pahest restore BACKUP FOLDER` | Copies the files of a backup into a new folder. |
 
-For more details on the content of backups check [What a backup holds](/backup-content)
+In this guide, `~` is your home folder, for example `/Users/you`.
 
-## Important: before you start
+## Before you start
 
-- **Pahest** does back up <u>sessions</u> but <u>not projects or code you've created.</u>
-- **Pahest** <u>only reads</u> the files and sessions, without changing them.
-- **Pahest** works <u>without</u> Internet.
-- **Pahest** does <u>not</u> save chats or sessions from web versions of Claude.ai and Chatgpt.com.
-- **Pahest** is not affiliated with Anthropic or OpenAI.
+- Pahest only reads the files of the apps. It does not change them.
+- Pahest does not connect to the internet.
+- Pahest does not make a backup of your projects. It saves your sessions: what you wrote to the AI, and what the AI wrote.
+- Pahest cannot get your chats from claude.ai or chatgpt.com. These chats are not on your computer.
+- Pahest is not a product of Anthropic or OpenAI.
+
+Keep a different backup for your code and your documents.
 
 ## Start
 
@@ -35,10 +36,12 @@ For more details on the content of backups check [What a backup holds](/backup-c
   <Card title="1. Install" href="/install">
     Install Pahest with Homebrew.
   </Card>
-  <Card title="2. Make a backup" href="/first-backup">
-    Run one command and answer one question.
+  <Card title="2. See your sessions" href="/view">
+    Type `pahest`. Pahest saves nothing.
   </Card>
-  <Card title="3. Read it" href="/sessions">
-    Search and filter your sessions.
+  <Card title="3. Make a backup" href="/backup">
+    Type `pahest backup` to keep your sessions.
   </Card>
 </CardGroup>
+
+The name Pahest is the Armenian word *պահեստ* (say “pa-HEST”). It means “reserve”.

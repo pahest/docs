@@ -1,22 +1,24 @@
 ---
 title: Install
-description: Install Pahest on a Mac with Homebrew, and update it.
+description: Install Pahest with Homebrew, update it, and remove it.
 ---
 
-Pahest runs on macOS only. You install it with [Homebrew](https://brew.sh).
+Pahest is for macOS. You install it with [Homebrew](https://brew.sh).
 
 ## Install Pahest
 
 <Steps>
   <Step title="Open the Terminal app">
-    Press Cmd+Space, type `Terminal`, and press Enter.
+    Press Cmd+Space. Type `Terminal`, then press Enter.
   </Step>
   <Step title="Install Pahest">
-    Paste this command and press Enter:
+    Type this command and press Enter:
 
     ```sh
     brew install pahest/pahest/pahest
     ```
+
+    If the Terminal shows `zsh: command not found: brew`, Homebrew is not installed. Install Homebrew from [brew.sh](https://brew.sh). Then type the command again.
   </Step>
   <Step title="Make sure that Pahest is installed">
     Type this command and press Enter:
@@ -25,20 +27,43 @@ Pahest runs on macOS only. You install it with [Homebrew](https://brew.sh).
     pahest --version
     ```
 
-    Pahest prints its version:
+    Pahest shows its version:
 
     ```text
-    pahest 0.1.3
+    pahest 0.2.0
     ```
   </Step>
 </Steps>
 
 ## Update Pahest
 
-To get the newest version, run this command:
+To get the newest version, type this command:
 
 ```sh
 brew upgrade pahest
 ```
 
-An update does not change your backups. To give the pages of a backup the new look, [rebuild the pages](/commands#rebuild-the-pages).
+An update does not change your backups.
+
+## Remove Pahest
+
+To remove Pahest, type this command:
+
+```sh
+brew uninstall pahest
+```
+
+This command does not delete your backups. They stay in `~/pahest-backups` until you delete them.
+
+## Use Pahest without Homebrew
+
+You can also use Pahest on Linux, or on a Mac without Homebrew. You must have `git` and Python 3.9 or later. If your Python is older than 3.14, you must also have the `zstd` program. Pahest uses it to read older Codex sessions.
+
+Type these commands:
+
+```sh
+git clone https://github.com/pahest/pahest.git
+pahest/pahest
+```
+
+In the folder where you typed `git clone`, type `pahest/pahest` in place of `pahest`. For example, type `pahest/pahest backup`.

@@ -1,0 +1,75 @@
+---
+title: See your sessions
+description: Open your sessions in your browser with one command. Pahest saves nothing.
+---
+
+Pahest reads the sessions on your computer and shows them in your browser. It does not save a copy. When you close Pahest, it deletes the pages.
+
+## Open your sessions
+
+<Steps>
+  <Step title="Start Pahest">
+    In the Terminal, type `pahest` and press Enter. Pahest makes the pages and opens them in your browser:
+
+    ```text
+    Reading your sessions. Nothing is saved.
+      Claude Code       7 sessions
+      Codex             3 sessions
+
+    Opened in your browser: file:///private/var/folders/…/pahest-view-…/index.html
+    Press Enter to close. The pages are then deleted.
+    ```
+  </Step>
+  <Step title="Read your sessions">
+    Read your sessions in the browser.
+  </Step>
+  <Step title="Close Pahest">
+    In the Terminal, press Enter. Pahest deletes the pages and shows `Closed.` Then close the browser tab.
+  </Step>
+</Steps>
+
+To keep the pages, [make a backup](/backup).
+
+## The start page
+
+The start page has one card for each app. A card shows the number of sessions and the time of the last session. Click a card to see the sessions of that app.
+
+<Frame>
+  <img src="/images/pahest-start.png" alt="The start page with one card for Claude Code and one card for Codex" />
+</Frame>
+
+## The list of an app
+
+Each app has its own list of sessions:
+
+| List | The sessions in it |
+| --- | --- |
+| Claude Code | Claude Code in the Terminal, in VS Code and in JetBrains, and the Code sessions of the Claude desktop app. |
+| Codex | Codex in the Terminal, in VS Code, and in the Codex app. |
+| Cowork | The Cowork sessions of the Claude desktop app. |
+
+The newest sessions are at the top, in groups by month. Each line shows the title of the session and its project folder. If the session did not start in the Terminal, the line also shows where it started, for example `Desktop app` or `VS Code`.
+
+To find a session, type words in the search box. Pahest searches the titles, the folders and your first messages.
+
+<Frame>
+  <img src="/images/pahest-list.png" alt="The list of Claude Code sessions in groups by month, with a search box" />
+</Frame>
+
+## One session
+
+A session page shows all the messages in their sequence:
+
+| Part | What it is |
+| --- | --- |
+| **You** | A message that you wrote. If an app sent a message for you, the message has a different name, for example `Background task`. |
+| **Claude** or **Codex** | The text of the AI. |
+| **Thinking** | The thinking of the AI. Click it to see it. |
+| A tool name, for example **Bash** or **Edit** | A tool that the AI used. Click it to see the input and the result. |
+| **Expand all** | Shows all the hidden parts. Click **Collapse all** to hide them again. |
+
+A subagent is a second AI session that does one part of the work. If the AI started a subagent, a link goes to the page of the subagent. The end of each session page shows the file of the session.
+
+<Frame>
+  <img src="/images/pahest-session.png" alt="A session with your messages, the text of Claude, and the hidden thinking and tool calls" />
+</Frame>

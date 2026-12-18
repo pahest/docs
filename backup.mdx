@@ -1,0 +1,109 @@
+---
+title: Make and restore backups
+description: Save your sessions in a backup, and restore files from a backup.
+---
+
+An app can delete old sessions. For example, Claude Code deletes sessions after 30 days. A backup keeps them. Pahest makes a backup only when you type `pahest backup`. Make a backup at least one time each week.
+
+## Make a backup
+
+In the Terminal, type `pahest backup` and press Enter:
+
+```text
+Saving a backup in ~/pahest-backups/2026-12-18-04-11-01
+  Claude Code       7 sessions
+  Codex             3 sessions
+Done in 0 s. It uses 81.9 KB of new disk space.
+
+Open your sessions: file:///Users/you/pahest-backups/2026-12-18-04-11-01/index.html
+```
+
+Each backup is a folder in `~/pahest-backups`. The name of the folder is the date and the time.
+
+To see your sessions, open the file `index.html` in the folder of the backup:
+
+1. In Finder, press Cmd+Shift+H to open your home folder.
+2. Open the folder `pahest-backups`. Then open the folder of the backup.
+3. Double-click `index.html`.
+
+You can read a backup without Pahest. Do not change the files in a backup.
+
+Each time that you type `pahest backup`, Pahest makes a new backup in a new folder. If an app deleted sessions after the previous backup, the new backup keeps them from the previous backup. Pahest then shows a line like this:
+
+```text
+  Kept 1 file that the apps deleted, from the previous backup.
+```
+
+Pahest copies the sessions and the files that the apps keep with them. Examples are the history of what you typed, plans, pictures, settings and skills. Pahest does not copy your logins, caches or logs.
+
+## Disk space
+
+On a Mac, a new backup uses little new disk space, because the files that did not change share disk space. Each backup has all the files. To delete an old backup, move its folder to the Trash. The other backups do not change.
+
+## Save backups on a different disk
+
+Type a folder after `backup`. For example, for an external disk with the name `MyDisk`:
+
+```sh
+pahest backup /Volumes/MyDisk/pahest-backups
+```
+
+If the name of the disk has a space, put quotes around the folder:
+
+```sh
+pahest backup "/Volumes/My Disk/pahest-backups"
+```
+
+On a different disk, a backup uses the same disk space as the files of the apps. To see the backups on that disk, type:
+
+```sh
+pahest restore /Volumes/MyDisk/pahest-backups
+```
+
+## Keep your backups private
+
+Do not put a backup in a shared folder. Do not send a backup to other persons. A backup holds all the text that you typed and pasted, and settings files can hold API keys.
+
+## Restore files from a backup
+
+To read an old session, it is not necessary to restore it. Open `index.html` of the backup. To continue an old session in Claude Code or Codex, restore its file from the backup:
+
+<Steps>
+  <Step title="See your backups">
+    Type `pahest restore` and press Enter:
+
+    ```text
+    Backups in ~/pahest-backups:
+      2026-12-18-04-11-01
+
+    To copy the files of one into a new folder:  pahest restore 2026-12-18-04-11-01 ~/restored
+    ```
+  </Step>
+  <Step title="Copy a backup into a new folder">
+    Type the name of the backup and the name of a new folder:
+
+    ```sh
+    pahest restore 2026-12-18-04-11-01 ~/restored
+    ```
+
+    Pahest copies the files and shows where they are:
+
+    ```text
+    Copied 12 files (16.6 KB) into ~/restored in 0 s: .claude (Claude Code), .codex (Codex).
+    To see these folders in Finder, press Cmd+Shift+. (their names start with a dot).
+    To use a session again, copy its file to the same place in your home folder. The end of each
+    session page shows that place.
+    ```
+  </Step>
+  <Step title="Find the file of the session">
+    Open the page of the session in the backup. The end of the page shows the place of its file, for example `~/.claude/projects/-Users-you-projects-recipes/a1b2c3d4-0001.jsonl`.
+  </Step>
+  <Step title="Copy the file">
+    In Finder, press Cmd+Shift+G. Type `~/restored/.claude/projects`, then press Enter. Open the folder of the session. Copy its file.
+  </Step>
+  <Step title="Put the file in its place">
+    Press Cmd+Shift+G. Type `~/.claude/projects`, then press Enter. Open the folder with the same name. Paste the file.
+  </Step>
+</Steps>
+
+For a Codex session, use `.codex/sessions` in place of `.claude/projects`.

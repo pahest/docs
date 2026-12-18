@@ -2,7 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Pahest",
-  "description": "Pahest makes a local backup of your Claude Code and Codex sessions on a Mac, with pages that you can read offline.",
+  "description": "Pahest shows your sessions with Claude Code, Codex and the Claude desktop app in your browser, and makes backups of them.",
   "colors": {
     "primary": "#6541d6",
     "light": "#b7a2fc",
@@ -27,29 +27,19 @@
         "group": "Get started",
         "pages": [
           "index",
-          "install",
-          "first-backup"
+          "install"
         ]
       },
       {
-        "group": "Read your backup",
+        "group": "Use Pahest",
         "pages": [
-          "sessions",
-          "session-page",
-          "pictures"
-        ]
-      },
-      {
-        "group": "Run it your way",
-        "pages": [
-          "commands",
-          "backups-folder"
+          "view",
+          "backup"
         ]
       },
       {
         "group": "Help",
         "pages": [
-          "backup-content",
           "problems"
         ]
       }
