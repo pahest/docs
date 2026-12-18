@@ -35,5 +35,5 @@ The output and the screenshots in this guide are from Pahest 0.2.0 on 2026-12-18
 | --- | --- |
 | `install` | `pahest --version` |
 | `view` | A run of `pahest` |
-| `backup` | `pahest backup`, `pahest restore`, and `pahest restore` with a backup and a folder |
-| `problems` | The messages, from the same test home folder. The messages about no sessions come from an empty home folder. For the damaged session and the file that cannot be copied, the test home folder had a damaged compressed Codex session and a settings file without read permission. |
+| `backup` | `pahest backup`, `pahest restore`, and `pahest restore` with a backup and a folder. The `Kept` line is from a second `pahest backup`, after one session file was deleted. |
+| `problems` | The messages, from the same test home folder. The messages about no sessions come from an empty home folder. The message about a space comes from a folder name with a space and no quotes. For the damaged session and the file that cannot be copied, the test home folder had a damaged compressed Codex session and a settings file without read permission. |
