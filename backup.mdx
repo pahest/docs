@@ -18,7 +18,7 @@ Done in 0 s. It uses 81.9 KB of new disk space.
 Open your sessions: file:///Users/you/pahest-backups/2026-12-18-04-11-01/index.html
 ```
 
-To see your sessions, hold Cmd and click the address on the last line. You can also read a backup without Pahest: open the file `index.html` in the folder of the backup.
+To see your sessions, open the address on the last line in your browser. You can also use Finder: open the folder of the backup, then double-click `index.html`. Pahest is not necessary to read a backup.
 
 Each time that you type `pahest backup`, Pahest makes a new backup in a new folder. A new backup also keeps the sessions that an app deleted after the last backup.
 
@@ -29,20 +29,12 @@ Each backup is a folder in `~/pahest-backups`. The name of the folder is the dat
 | In the folder | What it is |
 | --- | --- |
 | `index.html` | The start page. Open this file. |
-| `claude-code.html`, `codex.html` | The list of sessions of each app. |
+| One `.html` file for each app | The list of sessions of that app. |
 | `pages/` | One page for each session, and the pictures. |
 | `files/` | The files of the apps, without a change. |
 | `README.txt` | A short description of the backup. |
 
-Pahest copies these files of the apps:
-
-| App | The files that Pahest copies |
-| --- | --- |
-| Claude Code | The sessions and the subagents, the history of what you typed, plans, to-do lists, file checkpoints, pasted text, and your settings, `CLAUDE.md`, skills, agents, commands and hooks. |
-| Codex | The sessions and the archived sessions, the history of what you typed, attachments, generated pictures, memories, and your settings, `AGENTS.md`, rules, skills and prompts. |
-| Claude desktop app | The Cowork sessions and the settings file of the app. |
-
-Pahest does not copy your logins, caches or logs.
+Pahest copies the sessions and the files that the apps keep with them. Examples are the history of what you typed, plans, pictures, settings and skills. Pahest does not copy your logins, caches or logs.
 
 ## Disk space
 

@@ -23,7 +23,13 @@ You started `pahest` from a program or a script, not from a terminal. Open the T
 No sessions found. Pahest looks for Claude Code in ~/.claude, Codex in ~/.codex, and Cowork in the folder of the Claude desktop app.
 ```
 
-Pahest found no sessions in the folders of the apps. If you moved the folder of Claude Code, Pahest uses the `CLAUDE_CONFIG_DIR` variable, as Claude Code does. For Codex, Pahest uses the `CODEX_HOME` variable.
+`pahest backup` shows a similar message:
+
+```text
+Found nothing to back up. Pahest looks for Claude Code in ~/.claude, Codex in ~/.codex, and Cowork in the folder of the Claude desktop app.
+```
+
+Pahest found no sessions in the folders of the apps. If you set `CLAUDE_CONFIG_DIR` for Claude Code or `CODEX_HOME` for Codex, Pahest uses the same folder.
 
 ## The folder cannot hold backups
 
@@ -41,7 +47,7 @@ A folder for backups must not be in the folder of an app. It also must not hold 
 
 Pahest shows the session in the list, and its page tells the cause. The backup keeps the file of the session without a change.
 
-If the cause is `this session is compressed. To read it, install zstd (brew install zstd), or use Python 3.14 or later`, install `zstd` with Homebrew, then type the command again. This occurs only when you use Pahest without Homebrew.
+The cause can be `this session is compressed. To read it, install zstd (brew install zstd), or use Python 3.14 or later`. Then type `brew install zstd`, and type the command again. This occurs only when you use Pahest without Homebrew.
 
 ## Some files cannot be copied
 
@@ -49,7 +55,7 @@ If the cause is `this session is compressed. To read it, install zstd (brew inst
   Could not copy ~/.claude/settings.json: Permission denied
 ```
 
-Pahest makes the backup, but without these files. Pahest stops with the exit code `1`. Make sure that you can read the file, then make a new backup.
+Pahest makes the backup, but without these files. Make sure that you can read the file, then make a new backup.
 
 ## The folder for restore is not empty
 
@@ -58,6 +64,14 @@ Pahest makes the backup, but without these files. Pahest stops with the exit cod
 ```
 
 `pahest restore` writes only into a new folder or an empty folder. Type a different folder name.
+
+## Pahest cannot copy into the folder
+
+```text
+Pahest cannot copy into ~: an app keeps its own files in ~/.claude. Give a new folder, for example ~/restored. Then copy the files that you need yourself.
+```
+
+You gave your home folder or the folder of an app. `pahest restore` does not write in the folders of the apps. Type a new folder, for example `~/restored`.
 
 ## The backup is not found
 
@@ -73,11 +87,13 @@ Look at these causes in this sequence:
 
 1. The search box hides the session. Delete the text in the search box.
 2. The session is a chat on claude.ai or chatgpt.com. These chats are not on your computer.
-3. The app deleted the session before your first backup. Claude Code deletes sessions after 30 days. To keep them for a longer time, add `"cleanupPeriodDays": 3650` to `~/.claude/settings.json`. Pahest does not change this file.
+3. The app deleted the session before your first backup. Claude Code deletes sessions after 30 days. Make a backup at least one time each month.
+4. The session has only a command, for example `/clear`. Pahest does not show these sessions in the list.
+5. The session is a subagent. Open it from the page of the session that started it.
 
 ## Backups of Pahest 0.1
 
-Pahest 0.2 does not use the backups of Pahest 0.1. You can still open the file `index.html` of an old backup. When you have a new backup, you can delete the old backups.
+Pahest 0.2 does not use the backups of Pahest 0.1. A new backup does not take sessions from them. Keep your old backups, because they can hold sessions that the apps deleted. You can still open the file `index.html` of an old backup.
 
 ## Limits
 
